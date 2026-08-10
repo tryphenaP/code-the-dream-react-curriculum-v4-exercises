@@ -12,11 +12,13 @@
   Use the commented "Explanation" section at the bottom of this lesson's components.
 */
 
-export default function BugProps({ name = 'friend' }) {
-  let message = 'Hello, ' + name;
+import { useState } from 'react';
+
+export default function BugProps({ name = 'Tryphena' }) {
+  const [message, setMessage] = useState('Hello, ' + name);
 
   function handleChange() {
-    message = 'Hi, ' + name + '!';
+    setMessage('Hi, ' + name + '!');
   }
 
   return (
@@ -28,4 +30,7 @@ export default function BugProps({ name = 'friend' }) {
 }
 
 // Explanation:
-// (Write your explanation here)
+// Ref: https://react.dev/reference/react/useState#examples-basic
+// The message was being stored as a regular local variable.
+// React does not monitor regular variables, so changing it doesn't trigger a UI update.
+// By changing it to use the useState hook, React knows to track it and will re-render the component when setMessage is called.
