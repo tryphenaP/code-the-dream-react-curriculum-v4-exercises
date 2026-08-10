@@ -10,11 +10,10 @@
 
 import { useState } from 'react';
 export default function BugMutatedState() {
-  let [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
 
   function handleAdd() {
-    count++;
-    setCount(count);
+    setCount(count + 1);
   }
 
   return (
@@ -26,4 +25,6 @@ export default function BugMutatedState() {
 }
 
 // Explanation:
-// (Write your explanation here)
+// The state variable 'count' was being mutated directly (count++).
+// In React, state must be treated as immutable. Mutating it directly won't reliably trigger a re-render.
+// Instead, we should calculate the new value and pass it directly to the setCount function.
