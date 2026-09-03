@@ -6,7 +6,8 @@ export default function BugEventPropagation() {
     alert("RED BOX CLICKED ❌ Don't show me!");
   }
 
-  function handleInnerClick() {
+  function handleInnerClick(e) {
+    e.stopPropagation(); // Stops the event from bubbling up to the outer div
     alert('Button Clicked ✅');
   }
 
@@ -22,3 +23,8 @@ export default function BugEventPropagation() {
     </>
   );
 }
+
+// Explanation:
+// Events in React "bubble" up the DOM tree by default.
+// When the inner button was clicked, the event bubbled up to the outer div and triggered its onClick handler too.
+// By taking the event object `e` and calling `e.stopPropagation()`, we prevent the event from reaching the outer div.
